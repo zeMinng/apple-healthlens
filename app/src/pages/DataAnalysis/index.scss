@@ -1,0 +1,148 @@
+.data-analysis-page {
+  width: 100%;
+  box-sizing: border-box;
+
+  // 顶部标题区域
+  .analysis-header {
+    position: relative;
+    padding: 24px 32px;
+    overflow: hidden;
+    background: linear-gradient(
+      135deg,
+      var(--bg-secondary) 0%,
+      rgb(52 199 89 / 2.5%) 20%,
+      rgb(0 199 60 / 1.8%) 40%,
+      rgb(0 122 255 / 2%) 60%,
+      rgb(88 86 214 / 1.2%) 80%,
+      var(--bg-secondary) 100%
+    );
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 
+      0 1px 3px rgb(0 0 0 / 4%),
+      0 0 0 1px rgb(255 255 255 / 5%) inset;
+
+    // 装饰性光效 - 右上角
+    &::before {
+      position: absolute;
+      top: -40%;
+      right: -8%;
+      width: 350px;
+      height: 350px;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        rgb(52 199 89 / 6%) 0%,
+        rgb(0 199 60 / 3%) 40%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      content: '';
+      filter: blur(40px);
+    }
+
+    // 装饰性光效 - 左下角
+    &::after {
+      position: absolute;
+      bottom: -25%;
+      left: -3%;
+      width: 250px;
+      height: 250px;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        rgb(0 122 255 / 5%) 0%,
+        rgb(88 86 214 / 2.5%) 40%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      content: '';
+      filter: blur(35px);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+
+      .header-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+
+        .header-title {
+          min-width: 0;
+          margin: 0;
+          font-size: 26px;
+          font-weight: 600;
+          line-height: 1.4;
+          letter-spacing: -0.015em;
+          background: linear-gradient(
+            135deg,
+            var(--text-primary) 0%,
+            var(--text-primary) 70%,
+            var(--color-primary) 100%
+          );
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          flex: 1;
+        }
+
+        .header-meta {
+          display: inline-flex;
+          padding: 8px 16px;
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--text-primary);
+          white-space: nowrap;
+          background: var(--bg-secondary);
+          border: 1px solid var(--border-color);
+          border-radius: 12px;
+          transition: all 0.3s ease;
+          align-items: center;
+          gap: 8px;
+          backdrop-filter: blur(10px);
+          flex-shrink: 0;
+
+          .anticon {
+            font-size: 13px;
+            opacity: 80%;
+          }
+        }
+      }
+    }
+
+  }
+
+}
+
+
+// 响应式设计
+@media (width <= 768px) {
+  .data-analysis-page {
+    .analysis-header {
+      padding: 20px 24px;
+
+      .header-content {
+        .header-title-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+
+          .header-title {
+            font-size: 22px;
+            letter-spacing: -0.01em;
+          }
+
+          .header-meta {
+            padding: 6px 14px;
+            font-size: 12px;
+          }
+        }
+      }
+    }
+
+  }
+}
+

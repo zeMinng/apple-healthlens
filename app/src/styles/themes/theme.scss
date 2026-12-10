@@ -1,0 +1,89 @@
+// 主题 CSS 变量定义文件
+// 将 SCSS 变量转换为 CSS 变量
+
+@use './variables' as *;
+
+// 亮色主题（默认）
+:root {
+  // 背景色
+  --bg-primary: #{$light-bg-primary};
+  --bg-secondary: #{$light-bg-secondary};
+  --border-color: #{$light-border};
+  
+  // 文本颜色
+  --text-primary: #{$light-text-primary};
+  --text-secondary: #{$light-text-secondary};
+  --text-tertiary: #{$light-text-tertiary};
+  --text-quaternary: #{$light-text-quaternary};
+  
+  // 通用颜色
+  --color-primary: #{$color-primary};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+  --color-gold: #{$color-gold};
+  --color-heart: #{$color-heart};
+  
+  // Logo 渐变
+  --gradient-text: #{$gradient-text-light};
+  
+  // Hover 背景色
+  --hover-bg-warning: #{$light-hover-bg};
+  --hover-bg-gold: #{$dark-hover-bg};
+  --hover-primary: #{$light-hover-primary};
+  --hover-github: #{$light-hover-github};
+  
+  // 通用灰色
+  --gray-bg: #{$light-gray-bg};
+  --gray-text: #{$light-gray-text};
+  --gray-text-dark: #{$light-gray-text-dark};
+  --gray-icon: #{$light-gray-icon};
+  
+  // 成功/激活状态颜色
+  --success-active: #{$light-success-active};
+  --success-finished: #{$light-success-finished};
+  --success-text: #{$light-success-text};
+}
+
+// 暗色主题
+:root.dark {
+  // 背景色
+  --bg-primary: #{$dark-bg-primary};
+  --bg-secondary: #{$dark-bg-secondary};
+  --border-color: #{$dark-border};
+  
+  // 文本颜色
+  --text-primary: #{$dark-text-primary};
+  --text-secondary: #{$dark-text-secondary};
+  --text-tertiary: #{$dark-text-tertiary};
+  --text-quaternary: #{$dark-text-quaternary};
+  
+  // 通用颜色（保持不变）
+  --color-primary: #{$color-primary};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+  --color-gold: #{$color-gold};
+  --color-heart: #{$color-heart};
+  
+  // Logo 渐变
+  --gradient-text: #{$gradient-text-dark};
+  
+  // Hover 背景色
+  --hover-bg-warning: #{$dark-hover-bg};
+  --hover-bg-gold: #{$dark-hover-bg};
+  --hover-primary: #{$dark-hover-primary};
+  --hover-github: #{$dark-hover-github};
+  
+  // 通用灰色
+  --gray-bg: #{$dark-gray-bg};
+  --gray-text: #{$dark-gray-text};
+  --gray-text-dark: #{$dark-gray-text-dark};
+  --gray-icon: #{$dark-gray-icon};
+  
+  // 成功/激活状态颜色
+  --success-active: #{$dark-success-active};
+  --success-finished: #{$dark-success-finished};
+  --success-text: #{$dark-success-text};
+}
+

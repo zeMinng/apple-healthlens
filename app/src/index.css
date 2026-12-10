@@ -1,0 +1,42 @@
+/* 应用入口样式文件 */
+
+/* 
+ * 导入顺序：
+ * 1. 主题 CSS 变量已在 main.tsx 中通过 theme.scss 引入
+ * 2. 引入 Tailwind CSS（可以使用 CSS 变量）
+ * 3. 全局基础样式
+ */
+@import "tailwindcss";
+
+/* 全局基础样式 */
+:root {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+  user-select: none;
+  color-scheme: light dark;
+  font-synthesis: none;
+}
+
+:root, body {
+  padding: 0;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+#root,
+.app {
+  width: 100vw;
+  height: 100vh;
+  min-width: 100vw;
+  min-height: 100vh;
+  font-size: 16px;
+  background-color: var(--bg-primary);
+}

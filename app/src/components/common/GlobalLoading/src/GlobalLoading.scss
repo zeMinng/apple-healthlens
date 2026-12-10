@@ -1,0 +1,108 @@
+.center-loading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* 背景微妙的健康色彩渐变 */
+.center-loading::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgb(52 199 89 / 2%) 0%, transparent 70%);
+  content: '';
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 70%;
+  }
+
+  50% {
+    opacity: 100%;
+  }
+}
+
+.loading-title {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 4rem;
+  margin-bottom: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: #333;
+  animation: fade-in 1s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0%;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 100%;
+    transform: translateY(0);
+  }
+}
+
+/* 进度条背景 */
+.center-loading::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 200px;
+  height: 3px;
+  background: #e8e8e8;
+  border-radius: 2px;
+  content: '';
+  transform: translate(-50%, calc(-50% + 3rem));
+}
+
+/* 进度条动画 */
+.progress-bar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #34c759 0%, #30d158 100%);
+  border-radius: 2px;
+  transform: translate(-50%, calc(-50% + 3rem));
+  animation: progress 2.5s ease-in-out infinite;
+}
+
+@keyframes progress {
+  0% {
+    width: 0;
+    opacity: 100%;
+  }
+
+  40% {
+    width: 130px;
+    opacity: 100%;
+  }
+
+  70% {
+    width: 170px;
+    opacity: 100%;
+  }
+
+  100% {
+    width: 200px;
+    opacity: 100%;
+  }
+}

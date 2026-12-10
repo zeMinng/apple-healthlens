@@ -1,0 +1,536 @@
+@use '@/styles/themes/variables' as vars;
+
+.health-data-page {
+  width: 100%;
+  max-width: 1400px;
+  padding: 24px;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  // 页面头部
+  .health-data-header {
+    display: flex;
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid var(--border-color, vars.$light-border);
+    align-items: center;
+    gap: 16px;
+
+    .back-button {
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-primary, vars.$light-text-primary);
+    }
+  }
+
+  // Tabs 样式
+  .health-data-tabs {
+    .ant-tabs-nav {
+      margin-bottom: 24px;
+
+      .ant-tabs-tab {
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  // 统计卡片区域
+  .statistics-cards {
+    margin-bottom: 24px;
+
+    .stat-card {
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border-color, vars.$light-border);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+      }
+
+      .ant-card-body {
+        padding: 24px;
+      }
+
+      .ant-statistic-title {
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary, vars.$light-text-secondary);
+      }
+
+      .ant-statistic-content {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-primary, vars.$light-text-primary);
+      }
+
+      .ant-statistic-content-prefix {
+        margin-right: 8px;
+        font-size: 20px;
+      }
+
+      // 不同卡片的主题色
+      &--count {
+        border-left: 4px solid #1890ff;
+
+        .ant-statistic-content-prefix {
+          color: #1890ff;
+        }
+      }
+
+      &--duration {
+        border-left: 4px solid #52c41a;
+
+        .ant-statistic-content-prefix {
+          color: #52c41a;
+        }
+      }
+
+      &--distance {
+        border-left: 4px solid #722ed1;
+
+        .ant-statistic-content-prefix {
+          color: #722ed1;
+        }
+      }
+
+      &--energy {
+        border-left: 4px solid #ff4d4f;
+
+        .ant-statistic-content-prefix {
+          color: #ff4d4f;
+        }
+      }
+    }
+  }
+
+  // 可视化区域
+  .visualization-section {
+    margin-bottom: 24px;
+
+    .visualization-card {
+      height: 100%;
+      border: 1px solid var(--border-color, vars.$light-border);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+
+      .ant-card-body {
+        padding: 24px;
+      }
+    }
+  }
+
+  // 运动类型分布组件
+  .workout-type-distribution {
+    .distribution-title {
+      display: flex;
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary, vars.$light-text-primary);
+      align-items: center;
+      gap: 8px;
+
+      .anticon {
+        color: vars.$color-primary;
+      }
+    }
+
+    .distribution-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .distribution-item {
+      .distribution-item-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+
+        .distribution-item-icon {
+          font-size: 20px;
+          flex-shrink: 0;
+        }
+
+        .distribution-item-label {
+          flex: 1;
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--text-primary, vars.$light-text-primary);
+        }
+
+        .distribution-item-count {
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--text-secondary, vars.$light-text-secondary);
+        }
+      }
+
+      .distribution-item-bar {
+        height: 8px;
+        margin-bottom: 8px;
+        overflow: hidden;
+        background-color: var(--bg-secondary, vars.$light-bg-secondary);
+        border-radius: 4px;
+
+        .distribution-item-bar-fill {
+          height: 100%;
+          border-radius: 4px;
+          transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+      }
+
+      .distribution-item-stats {
+        display: flex;
+        gap: 16px;
+        font-size: 12px;
+        color: var(--text-tertiary, vars.$light-text-tertiary);
+
+        span {
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+
+  // 时间趋势图表组件
+  .time-trend-chart {
+    .trend-title {
+      display: flex;
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary, vars.$light-text-primary);
+      align-items: center;
+      gap: 8px;
+
+      .anticon {
+        color: vars.$color-primary;
+      }
+    }
+
+    .trend-chart-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 300px;
+      padding: 16px 0;
+      overflow-x: auto;
+    }
+
+    .trend-chart-item {
+      display: flex;
+      min-width: 60px;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+
+      .trend-chart-date {
+        font-size: 11px;
+        color: var(--text-tertiary, vars.$light-text-tertiary);
+        writing-mode: horizontal-tb;
+        white-space: nowrap;
+      }
+
+      .trend-chart-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        height: 100%;
+        justify-content: flex-end;
+      }
+
+    .trend-chart-bar-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+
+      .trend-chart-bar-label {
+        font-size: 10px;
+        color: var(--text-tertiary, vars.$light-text-tertiary);
+        white-space: nowrap;
+      }
+
+      .trend-chart-bar {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 40px;
+        overflow: hidden;
+        background-color: var(--bg-secondary, vars.$light-bg-secondary);
+        border-radius: 4px 4px 0 0;
+      }
+
+      .trend-chart-bar-fill {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: 4px 4px 0 0;
+        transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &--count {
+          background: linear-gradient(180deg, #1890ff 0%, #40a9ff 100%);
+        }
+
+        &--duration {
+          background: linear-gradient(180deg, #52c41a 0%, #73d13d 100%);
+        }
+      }
+
+      .trend-chart-bar-value {
+        font-size: 10px;
+        color: var(--text-secondary, vars.$light-text-secondary);
+        text-align: center;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  // 数据表格卡片
+  .data-table-card {
+    border: 1px solid var(--border-color, vars.$light-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      .table-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-primary, vars.$light-text-primary);
+      }
+
+      .table-filters {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+    }
+
+    .ant-table {
+      font-size: 14px;
+
+      .ant-table-thead > tr > th {
+        font-weight: 600;
+        color: var(--text-primary, vars.$light-text-primary);
+        background-color: var(--bg-secondary, vars.$light-bg-secondary);
+        border-bottom: 2px solid var(--border-color, vars.$light-border);
+      }
+
+      .ant-table-tbody > tr {
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: var(--bg-secondary, vars.$light-bg-secondary);
+        }
+      }
+
+      .ant-table-tbody > tr > td {
+        color: var(--text-primary, vars.$light-text-primary);
+        border-bottom: 1px solid var(--border-color, vars.$light-border);
+      }
+    }
+
+    .ant-pagination {
+      margin-top: 16px;
+    }
+  }
+
+  // 空状态
+  .health-data-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 40px 20px;
+  }
+}
+
+// 暗色主题适配
+[data-theme='dark'] {
+  .health-data-page {
+    .health-data-header {
+      border-bottom-color: vars.$dark-border;
+    }
+
+    .statistics-cards .stat-card,
+    .visualization-card,
+    .data-table-card {
+      background-color: vars.$dark-bg-secondary;
+      border-color: vars.$dark-border;
+    }
+
+    .workout-type-distribution .distribution-item-bar,
+    .time-trend-chart .trend-chart-bar {
+      background-color: vars.$dark-bg-primary;
+    }
+  }
+}
+
+// 移动端适配
+@media (width <= 768px) {
+  .health-data-page {
+    padding: 16px 12px;
+
+    .health-data-header {
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+
+      .page-title {
+        font-size: 20px;
+      }
+    }
+
+    .statistics-cards {
+      margin-bottom: 16px;
+
+      .stat-card {
+        .ant-card-body {
+          padding: 16px;
+        }
+
+        .ant-statistic-content {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .visualization-section {
+      margin-bottom: 16px;
+
+      .visualization-card .ant-card-body {
+        padding: 16px;
+      }
+    }
+
+    .workout-type-distribution {
+      .distribution-title {
+        margin-bottom: 16px;
+        font-size: 16px;
+      }
+
+      .distribution-item {
+        .distribution-item-header {
+          gap: 8px;
+
+          .distribution-item-icon {
+            font-size: 18px;
+          }
+
+          .distribution-item-label {
+            font-size: 13px;
+          }
+
+          .distribution-item-count {
+            font-size: 13px;
+          }
+        }
+
+        .distribution-item-stats {
+          flex-direction: column;
+          gap: 4px;
+          font-size: 11px;
+        }
+      }
+    }
+
+    .time-trend-chart {
+      .trend-title {
+        margin-bottom: 16px;
+        font-size: 16px;
+      }
+
+      .trend-chart-container {
+        height: 250px;
+        gap: 4px;
+      }
+
+      .trend-chart-item {
+        min-width: 50px;
+
+        .trend-chart-date {
+          font-size: 10px;
+        }
+
+        .trend-chart-bar-label,
+        .trend-chart-bar-value {
+          font-size: 9px;
+        }
+      }
+    }
+
+    .data-table-card {
+      .table-header {
+        flex-direction: column;
+        align-items: stretch;
+
+        .table-title {
+          font-size: 16px;
+        }
+
+        .table-filters {
+          width: 100%;
+
+          .ant-select,
+          .ant-input-search {
+            width: 100% !important;
+          }
+        }
+      }
+
+      .ant-table {
+        font-size: 12px;
+
+        .ant-table-thead > tr > th,
+        .ant-table-tbody > tr > td {
+          padding: 8px 4px;
+        }
+      }
+    }
+  }
+}
+
+// 小屏幕适配
+@media (width <= 480px) {
+  .health-data-page {
+    padding: 12px 8px;
+
+    .health-data-header {
+      .page-title {
+        font-size: 18px;
+      }
+    }
+
+    .time-trend-chart .trend-chart-container {
+      height: 200px;
+    }
+  }
+}
+

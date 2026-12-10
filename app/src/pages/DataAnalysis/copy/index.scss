@@ -1,0 +1,577 @@
+@use '@/styles/themes/variables' as vars;
+
+.data-analysis-page {
+  width: 100%;
+  max-width: 1400px;
+  padding: 24px;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  // 页面头部
+  .page-header {
+    display: flex;
+    padding: 32px;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, rgb(52 199 89 / 10%) 0%, rgb(0 122 255 / 10%) 100%);
+    border: 1px solid var(--border-color, vars.$light-border);
+    border-radius: 16px;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    .page-header-content {
+      flex: 1;
+
+      .page-title {
+        margin: 0 0 8px;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: var(--text-primary, vars.$light-text-primary);
+        background: linear-gradient(135deg, vars.$color-primary 0%, #007aff 100%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .page-subtitle {
+        margin: 0;
+        font-size: 16px;
+        color: var(--text-secondary, vars.$light-text-secondary);
+      }
+    }
+
+    .page-header-actions {
+      flex-shrink: 0;
+    }
+  }
+
+  // 空状态
+  .data-analysis-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 40px 20px;
+  }
+
+  // 关键指标区域
+  .key-metrics-section {
+    margin-bottom: 32px;
+  }
+
+  .key-metric-card {
+    overflow: hidden;
+    border: 1px solid var(--border-color, vars.$light-border);
+    border-left-width: 4px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    }
+
+    .ant-card-body {
+      padding: 20px;
+    }
+
+    .key-metric-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .key-metric-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+      opacity: 90%;
+    }
+
+    .key-metric-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .key-metric-title {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary, vars.$light-text-secondary);
+    }
+
+    .key-metric-value {
+      margin-bottom: 4px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .key-metric-trend {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-tertiary, vars.$light-text-tertiary);
+
+      .anticon {
+        font-size: 12px;
+      }
+    }
+  }
+
+  // 数据模块区域
+  .data-modules-section {
+    margin-bottom: 32px;
+
+    .section-title {
+      margin: 0 0 20px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary, vars.$light-text-primary);
+    }
+  }
+
+  .data-module-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--border-color, vars.$light-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover:not(.data-module-card--disabled) {
+      border-color: vars.$color-primary;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    }
+
+    &--disabled {
+      cursor: not-allowed;
+      opacity: 60%;
+    }
+
+    .ant-card-body {
+      padding: 24px;
+    }
+
+    .data-module-header {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .data-module-icon {
+      display: flex;
+      width: 56px;
+      height: 56px;
+      font-size: 24px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .data-module-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .data-module-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary, vars.$light-text-primary);
+    }
+
+    .data-module-description {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary, vars.$light-text-secondary);
+    }
+
+    .data-module-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color, vars.$light-border);
+    }
+
+    .data-module-count {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .data-module-count-label {
+      font-size: 12px;
+      color: var(--text-tertiary, vars.$light-text-tertiary);
+    }
+
+    .data-module-count-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary, vars.$light-text-primary);
+    }
+
+    .data-module-action {
+      font-weight: 500;
+      color: vars.$color-primary;
+
+      &:hover {
+        color: vars.$color-primary;
+        background-color: rgb(52 199 89 / 10%);
+      }
+    }
+
+    .data-module-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+  }
+
+  // 可视化区域
+  .visualization-section {
+    margin-bottom: 24px;
+  }
+
+  .visualization-card {
+    height: 100%;
+    border: 1px solid var(--border-color, vars.$light-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+
+    .ant-card-body {
+      padding: 24px;
+    }
+  }
+
+  // 最近活动时间线
+  .recent-activity-timeline {
+    .timeline-title {
+      display: flex;
+      margin: 0 0 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary, vars.$light-text-primary);
+      align-items: center;
+      gap: 8px;
+
+      .anticon {
+        color: vars.$color-primary;
+      }
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 24px;
+      padding-left: 32px;
+
+      &:not(.timeline-item--last)::before {
+        position: absolute;
+        top: 24px;
+        bottom: -24px;
+        left: 7px;
+        width: 2px;
+        background: var(--border-color, vars.$light-border);
+        content: '';
+      }
+
+      .timeline-dot {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        z-index: 1;
+        width: 16px;
+        height: 16px;
+        border: 3px solid var(--bg-primary, vars.$light-bg-primary);
+        border-radius: 50%;
+      }
+
+      .timeline-content {
+        .timeline-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 8px;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .timeline-time {
+          font-size: 12px;
+          color: var(--text-tertiary, vars.$light-text-tertiary);
+        }
+
+        .timeline-details {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 4px;
+          font-size: 13px;
+          color: var(--text-secondary, vars.$light-text-secondary);
+          flex-wrap: wrap;
+        }
+
+        .timeline-date {
+          font-size: 12px;
+          color: var(--text-tertiary, vars.$light-text-tertiary);
+        }
+      }
+    }
+
+    .recent-activity-empty {
+      padding: 40px 20px;
+      text-align: center;
+    }
+  }
+
+  // 运动类型快速统计
+  .workout-type-quick-stats {
+    .quick-stats-title {
+      display: flex;
+      margin: 0 0 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary, vars.$light-text-primary);
+      align-items: center;
+      gap: 8px;
+
+      .anticon {
+        color: vars.$color-primary;
+      }
+    }
+
+    .quick-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .quick-stat-item {
+      .quick-stat-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .quick-stat-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .quick-stat-label {
+        min-width: 0;
+        overflow: hidden;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-primary, vars.$light-text-primary);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+      }
+
+      .quick-stat-bar {
+        height: 6px;
+        margin-bottom: 6px;
+        overflow: hidden;
+        background-color: var(--bg-secondary, vars.$light-bg-secondary);
+        border-radius: 3px;
+      }
+
+      .quick-stat-bar-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .quick-stat-count {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary, vars.$light-text-secondary);
+      }
+    }
+  }
+}
+
+// 暗色主题适配
+[data-theme='dark'] {
+  .data-analysis-page {
+    .page-header {
+      background: linear-gradient(135deg, rgb(52 199 89 / 15%) 0%, rgb(0 122 255 / 15%) 100%);
+    }
+
+    .key-metric-card,
+    .data-module-card,
+    .visualization-card {
+      background-color: vars.$dark-bg-secondary;
+      border-color: vars.$dark-border;
+    }
+  }
+}
+
+// 移动端适配
+@media (width <= 768px) {
+  .data-analysis-page {
+    padding: 16px 12px;
+
+    .page-header {
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+
+      .page-header-content {
+        .page-title {
+          font-size: 24px;
+        }
+
+        .page-subtitle {
+          font-size: 14px;
+        }
+      }
+
+      .page-header-actions {
+        width: 100%;
+
+        .ant-btn {
+          width: 100%;
+        }
+      }
+    }
+
+    .key-metrics-section {
+      margin-bottom: 24px;
+    }
+
+    .key-metric-card {
+      .ant-card-body {
+        padding: 16px;
+      }
+
+      .key-metric-icon {
+        font-size: 28px;
+      }
+
+      .key-metric-value {
+        font-size: 20px;
+      }
+    }
+
+    .data-modules-section {
+      margin-bottom: 24px;
+
+      .section-title {
+        margin-bottom: 16px;
+        font-size: 20px;
+      }
+    }
+
+    .data-module-card {
+      .ant-card-body {
+        padding: 20px;
+      }
+
+      .data-module-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+      }
+
+      .data-module-title {
+        font-size: 16px;
+      }
+
+      .data-module-description {
+        font-size: 13px;
+      }
+    }
+
+    .visualization-section {
+      margin-bottom: 16px;
+    }
+
+    .visualization-card {
+      .ant-card-body {
+        padding: 20px;
+      }
+    }
+
+    .recent-activity-timeline {
+      .timeline-title {
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .timeline-item {
+        padding-bottom: 20px;
+        padding-left: 28px;
+
+        .timeline-dot {
+          width: 14px;
+          height: 14px;
+        }
+
+        .timeline-content {
+          .timeline-details {
+            font-size: 12px;
+            gap: 12px;
+          }
+        }
+      }
+    }
+
+    .workout-type-quick-stats {
+      .quick-stats-title {
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .quick-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .quick-stat-item {
+        .quick-stat-icon {
+          font-size: 18px;
+        }
+
+        .quick-stat-label {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+// 小屏幕适配
+@media (width <= 480px) {
+  .data-analysis-page {
+    padding: 12px 8px;
+
+    .page-header {
+      padding: 20px 16px;
+
+      .page-header-content {
+        .page-title {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .workout-type-quick-stats .quick-stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+

@@ -1,0 +1,119 @@
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  user-select: none;
+
+  // 左侧 Logo 区域
+  .logo-section {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    .logo-image {
+      width: 32px;
+      height: 32px;
+      margin-right: 8px;
+    }
+
+    .app-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--gradient-text);
+      /* stylelint-disable-next-line property-no-vendor-prefix */
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  // 右侧功能区
+  .action-buttons {
+    // 主题切换按钮
+    .theme-toggle-btn {
+      display: flex;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      background-color: transparent;
+      border: none;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        color: var(--color-warning);
+        background-color: var(--hover-bg-warning);
+      }
+
+      &.dark-mode:hover {
+        color: var(--color-gold);
+        background-color: var(--hover-bg-gold);
+      }
+    }
+
+    // 帮助按钮
+    .help-btn {
+      display: flex;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      background-color: transparent;
+      border: none;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        color: var(--color-primary);
+        background-color: var(--hover-primary);
+      }
+    }
+
+    // GitHub 按钮
+    .github-btn {
+      display: flex;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      background-color: transparent;
+      border: none;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        color: var(--text-primary);
+        background-color: var(--hover-github);
+      }
+    }
+  }
+
+  // 帮助弹窗内容
+  .help-popover {
+    max-width: 240px;
+    padding: 4px 0;
+
+    .help-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .help-description {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+  }
+}

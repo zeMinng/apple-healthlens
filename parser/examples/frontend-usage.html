@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健康数据解析 - 进度示例</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+    .upload-area {
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .upload-area:hover {
+      border-color: #007AFF;
+      background: #f0f7ff;
+    }
+    .upload-area.dragover {
+      border-color: #007AFF;
+      background: #e6f2ff;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .progress-container {
+      margin: 30px 0;
+      display: none;
+    }
+    .progress-container.active {
+      display: block;
+    }
+    .progress-section {
+      margin-bottom: 25px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #666;
+    }
+    .progress-label .phase {
+      font-weight: 600;
+      color: #333;
+    }
+    .progress-label .percentage {
+      color: #007AFF;
+      font-weight: 600;
+    }
+    .progress-bar-container {
+      width: 100%;
+      height: 24px;
+      background: #e0e0e0;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #007AFF, #00A8FF);
+      border-radius: 12px;
+      transition: width 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .progress-message {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #888;
+      min-height: 20px;
+    }
+    .stage-progress {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #999;
+    }
+    .result-container {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      display: none;
+    }
+    .result-container.active {
+      display: block;
+    }
+    .result-summary {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .error {
+      color: #ff3b30;
+      background: #ffe5e5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    button {
+      background: #007AFF;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #0051D5;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍎 苹果健康数据解析</h1>
+    
+    <div class="upload-area" id="uploadArea">
+      <p>📁 点击或拖拽 ZIP 文件到这里</p>
+      <input type="file" id="fileInput" accept=".zip">
+    </div>
+
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-section">
+        <div class="progress-label">
+          <span class="phase" id="phaseDisplay">准备中...</span>
+          <span class="percentage" id="overallProgress">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="overallProgressBar" style="width: 0%">0%</div>
+        </div>
+        <div class="progress-message" id="progressMessage">等待开始...</div>
+        <div class="stage-progress" id="stageProgress"></div>
+      </div>
+    </div>
+
+    <div class="result-container" id="resultContainer">
+      <div class="result-summary" id="resultSummary"></div>
+    </div>
+
+    <div id="errorContainer"></div>
+  </div>
+
+  <script type="module">
+    // 导入 WASM 模块（根据你的实际路径调整）
+    // 假设你已经通过 wasm-pack build 生成了 dist/pro 或 dist/dev 目录
+    import init, { health_parser } from './../dist/pro/health_parser.js';
+
+    // 初始化 WASM 模块
+    let wasmInitialized = false;
+    
+    async function initWasm() {
+      if (!wasmInitialized) {
+        await init();
+        wasmInitialized = true;
+      }
+    }
+
+    // DOM 元素
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const progressContainer = document.getElementById('progressContainer');
+    const phaseDisplay = document.getElementById('phaseDisplay');
+    const overallProgress = document.getElementById('overallProgress');
+    const overallProgressBar = document.getElementById('overallProgressBar');
+    const progressMessage = document.getElementById('progressMessage');
+    const stageProgress = document.getElementById('stageProgress');
+    const resultContainer = document.getElementById('resultContainer');
+    const resultSummary = document.getElementById('resultSummary');
+    const errorContainer = document.getElementById('errorContainer');
+
+    // 进度回调函数
+    function onProgress(progressData) {
+      // progressData 包含以下字段：
+      // - phase: 阶段名称 ("prepare" | "unzip" | "parse_xml" | "complete")
+      // - phaseDisplay: 阶段显示名称 ("数据准备" | "解压文件" | "解析 XML" | "完成")
+      // - overallProgress: 整体进度百分比 (0-100)
+      // - stageProgress: 阶段内进度百分比 (0-100，可能为 null)
+      // - message: 进度消息
+
+      console.log('进度更新:', progressData);
+
+      // 更新阶段显示
+      phaseDisplay.textContent = progressData.phaseDisplay || progressData.phase;
+
+      // 更新整体进度
+      const overallPct = Math.round(progressData.overallProgress || 0);
+      overallProgress.textContent = `${overallPct}%`;
+      overallProgressBar.style.width = `${overallPct}%`;
+      overallProgressBar.textContent = `${overallPct}%`;
+
+      // 更新消息
+      progressMessage.textContent = progressData.message || '';
+
+      // 更新阶段内进度（如果有）
+      if (progressData.stageProgress !== null && progressData.stageProgress !== undefined) {
+        const stagePct = Math.round(progressData.stageProgress);
+        stageProgress.textContent = `阶段进度: ${stagePct}%`;
+      } else {
+        stageProgress.textContent = '';
+      }
+
+      // 显示进度容器
+      progressContainer.classList.add('active');
+    }
+
+    // 处理文件选择
+    async function handleFile(file) {
+      if (!file || !file.name.endsWith('.zip')) {
+        alert('请选择 ZIP 文件');
+        return;
+      }
+
+      try {
+        // 初始化 WASM
+        await initWasm();
+
+        // 重置 UI
+        errorContainer.innerHTML = '';
+        resultContainer.classList.remove('active');
+        progressContainer.classList.add('active');
+        progressMessage.textContent = '开始处理...';
+
+        // 读取文件为 ArrayBuffer
+        const arrayBuffer = await file.arrayBuffer();
+        const uint8Array = new Uint8Array(arrayBuffer);
+
+        console.log('开始解析，文件大小:', arrayBuffer.byteLength, '字节');
+
+        // 调用 WASM 解析函数，传入进度回调
+        const result = health_parser(uint8Array, onProgress);
+
+        // 处理结果
+        if (result) {
+          console.log('解析结果:', result);
+          
+          // 显示结果摘要
+          const workoutCount = result.workout_count || 0;
+          resultSummary.textContent = `✅ 解析完成！共找到 ${workoutCount} 个运动记录`;
+          
+          // 可以在这里处理 result.workouts 数组
+          // result.workouts 包含所有解析出的运动数据
+          
+          resultContainer.classList.add('active');
+        }
+
+      } catch (error) {
+        console.error('解析错误:', error);
+        errorContainer.innerHTML = `<div class="error">❌ 解析失败: ${error.message || error}</div>`;
+      } finally {
+        // 隐藏进度容器（可选，如果你想保留进度显示可以注释掉）
+        // progressContainer.classList.remove('active');
+      }
+    }
+
+    // 文件选择事件
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        handleFile(file);
+      }
+    });
+
+    // 拖拽事件
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        fileInput.files = e.dataTransfer.files;
+        handleFile(file);
+      }
+    });
+
+    // 点击上传区域
+    uploadArea.addEventListener('click', () => {
+      fileInput.click();
+    });
+  </script>
+</body>
+</html>
+

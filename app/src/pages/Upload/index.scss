@@ -1,0 +1,280 @@
+@use 'sass:map';
+
+.uploadPage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+
+  .upload-hero {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    overflow: hidden;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgb(15 23 42 / 8%);
+    backdrop-filter: blur(24px);
+
+    @media (width >= 640px) {
+      padding: 1.5rem;
+    }
+
+    &__radial {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    &__radial--emerald {
+      background: radial-gradient(circle at 30% 20%, rgb(16 185 129 / 8%), transparent 55%);
+    }
+
+    &__radial--blue {
+      background: radial-gradient(circle at 70% 80%, rgb(59 130 246 / 6%), transparent 55%);
+    }
+  }
+
+  // 顶部信息区
+  .heroIntro {
+    .hero__tagline {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gray-text);
+      text-transform: uppercase;
+    }
+
+    .hero__title {
+      margin-top: 0.75rem;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+
+      @media (width >= 640px) {
+        font-size: 2.125rem;
+      }
+    }
+
+    .hero__description {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--gray-text-dark);
+
+      @media (width >= 640px) {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .upload-console {
+    position: relative;
+    padding: 1.25rem;
+    margin-top: 1rem;
+    overflow: hidden;
+    background: var(--bg-secondary);
+    border-radius: 16px;
+
+    @media (width >= 640px) {
+      padding: 1.75rem;
+    }
+  }
+
+  .upload-steps {
+    position: relative;
+    margin-bottom: 1.5rem;
+
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+
+      @media (width >= 640px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .upload-step {
+        position: relative;
+        padding: 1rem;
+        overflow: hidden;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+        &:hover {
+          border-color: var(--gray-icon);
+          box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
+        }
+
+        &--active {
+          background: var(--hover-primary);
+          border-color: var(--success-active);
+          box-shadow: 0 15px 35px rgb(5 150 105 / 15%);
+        }
+
+        &--finished {
+          background: var(--hover-primary);
+          border-color: var(--success-finished);
+        }
+
+        &__badge {
+          position: absolute;
+          top: 0.5rem;
+          right: 0.5rem;
+          display: flex;
+          width: 1.25rem;
+          height: 1.25rem;
+          font-size: 0.65rem;
+          font-weight: 700;
+          color: var(--gray-text-dark);
+          background: var(--gray-bg);
+          border-radius: 999px;
+          transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+          align-items: center;
+          justify-content: center;
+
+          &--active {
+            color: #fff;
+            background: var(--success-active);
+            box-shadow: 0 6px 15px rgb(16 185 129 / 25%);
+          }
+
+          &--finished {
+            color: #fff;
+            background: var(--success-finished);
+          }
+        }
+
+        &__body {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+
+        &__icon {
+          display: flex;
+          padding: 0.5rem;
+          font-size: 1.1rem;
+          color: var(--gray-icon);
+          background: var(--gray-bg);
+          border-radius: 12px;
+          transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+          flex-shrink: 0;
+          align-items: center;
+          justify-content: center;
+        }
+
+        &--active &__icon {
+          color: #fff;
+          background: var(--success-active);
+          box-shadow: 0 8px 16px rgb(16 185 129 / 30%);
+        }
+
+        &--finished &__icon {
+          color: var(--success-text);
+          background: var(--hover-primary);
+        }
+
+        &__text {
+          min-width: 0;
+          flex: 1;
+        }
+
+        &__title-row {
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+        }
+
+        &__title {
+          font-size: 0.95rem;
+          font-weight: 600;
+          line-height: 1.2;
+          color: var(--gray-text-dark);
+        }
+
+        &--active &__title,
+        &--finished &__title {
+          color: var(--success-text);
+        }
+
+        &__subtitle {
+          margin-top: 0.2rem;
+          font-size: 0.8rem;
+          line-height: 1.4;
+          color: var(--gray-text);
+        }
+
+        &--active &__subtitle {
+          color: var(--success-text);
+        }
+
+        &--finished &__subtitle {
+          color: var(--success-text);
+        }
+
+        &__check {
+          width: 0.9rem;
+          height: 0.9rem;
+          color: var(--success-text);
+        }
+
+        &__glow {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(135deg, rgb(52 211 153 / 10%), transparent);
+        }
+      }
+    }
+
+    .upload-progress {
+      display: flex;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      align-items: center;
+      gap: 0.75rem;
+
+      &__track {
+        flex: 1;
+        height: 0.5rem;
+        background: var(--gray-bg);
+        border-radius: 999px;
+      }
+
+      &__fill {
+        height: 100%;
+        background: linear-gradient(
+          to right in oklab,
+          #fff 0%,
+          lab(90.2247% -31.039 9.4708) 50%,
+          lab(75.0771% -60.7313 19.4146) 100%
+        );
+        border-radius: inherit;
+        transition: width 0.5s ease;
+      }
+
+      &__label {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .upload-action {
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    @media (width >= 640px) {
+      padding: 1.25rem;
+    }
+  }
+}

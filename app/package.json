@@ -1,0 +1,53 @@
+{
+  "name": "apple-healthlens",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.1.0",
+    "@tailwindcss/vite": "^4.1.16",
+    "antd": "^6.0.0",
+    "dayjs": "^1.11.19",
+    "echarts": "^6.0.0",
+    "echarts-for-react": "^3.0.5",
+    "fast-xml-parser": "^5.3.0",
+    "jszip": "^3.10.1",
+    "lodash-es": "^4.17.22",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.9.5",
+    "tailwindcss": "^4.1.16",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@types/lodash-es": "^4.17.12",
+    "@types/node": "^24.6.0",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "eslint": "^9.36.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.22",
+    "globals": "^16.4.0",
+    "sass": "^1.93.2",
+    "stylelint": "^16.26.0",
+    "stylelint-config-standard-scss": "^16.0.0",
+    "stylelint-order": "^7.0.0",
+    "stylelint-scss": "^6.12.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.45.0",
+    "vconsole": "^3.15.1",
+    "vite": "npm:rolldown-vite@7.2.7"
+  },
+  "overrides": {
+    "vite": "npm:rolldown-vite@7.2.7"
+  }
+}

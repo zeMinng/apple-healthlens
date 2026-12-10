@@ -1,0 +1,61 @@
+.training-load-card {
+  .efficiency-header {
+    margin-bottom: 16px;
+
+    .efficiency-title {
+      display: flex;
+      font-size: 16px;
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .efficiency-desc {
+      font-size: 13px;
+      color: rgb(0 0 0 / 45%);
+    }
+
+    .anticon {
+      color: var(--color-primary);
+    }
+  }
+  
+  .efficiency-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+
+    .summary-item {
+      padding: 12px 16px;
+      background: rgb(0 0 0 / 2%);
+      border-radius: 8px;
+
+      .summary-label {
+        margin-bottom: 4px;
+        font-size: 13px;
+        color: rgb(0 0 0 / 65%);
+      }
+
+      .summary-value {
+        .summary-number {
+          font-size: 22px;
+          font-weight: 600;
+          color: #34c759;
+        }
+
+        .summary-unit {
+          margin-left: 4px;
+          font-size: 13px;
+          color: rgb(0 0 0 / 65%);
+        }
+      }
+
+      .summary-sub {
+        margin-top: 4px;
+        font-size: 12px;
+        color: rgb(0 0 0 / 45%);
+      }
+    }
+  }
+}

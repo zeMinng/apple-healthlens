@@ -1,0 +1,32 @@
+# ---------- Node ----------
+node_modules
+dist
+dist-ssr
+*.local
+.npm
+
+# ---------- Rust ----------
+target
+# wasm-pack 默认产物目录（真实产物落在 app/src/worker/wasm，需入库）
+parser/pkg
+**/pkg
+
+# ---------- 日志 ----------
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---------- 编辑器 / 系统 ----------
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
