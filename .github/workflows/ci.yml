@@ -71,3 +71,26 @@ jobs:
         with:
           name: web-dist
           path: app/dist
+
+  # 3) 推送到 Netlify（仅 main 分支触发生产部署）
+  #    需要仓库 secrets：NETLIFY_AUTH_TOKEN、NETLIFY_SITE_ID
+  deploy:
+    needs: app
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download dist
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+
+      - name: Deploy to Netlify
+        run: |
+          npx --yes netlify-cli@latest deploy \
+            --prod \
+            --dir=dist \
+            --site="${{ secrets.NETLIFY_SITE_ID }}" \
+            --auth="${{ secrets.NETLIFY_AUTH_TOKEN }}" \
+            --message "commit ${{ github.sha }}"
+
